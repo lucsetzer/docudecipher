@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <div style="font-size: 4rem; color: #0cc0df; margin-bottom: 1rem;">
+        <i class="fas fa-file-contract"></i>
+    </div>
+    
+    <h1 style="color: #0cc0df;">Document Wizard</h1>
+    <p style="font-size: 1.25rem; color: #9ca3af; margin-bottom: 2rem;">
+        Understand any legal, medical, or technical document in plain English
+    </p>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 3rem 0;">
+        <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+            <div style="font-size: 2.5rem; color: #0cc0df; margin-bottom: 1rem;">
+                <i class="fas fa-paste"></i>
+            </div>
+            <h3 style="color: white;">Paste Text</h3>
+            <p style="color: #9ca3af;">Copy & paste any confusing text</p>
+            <a href="/wizard" style="color: #0cc0df;">Start →</a>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+            <div style="font-size: 2.5rem; color: #0cc0df; margin-bottom: 1rem;">
+                <i class="fas fa-upload"></i>
+            </div>
+            <h3 style="color: white;">Upload Files</h3>
+            <p style="color: #9ca3af;">PDF, DOC, TXT files</p>
+            <a href="/wizard/step3" style="color: #0cc0df;">Upload →</a>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+            <div style="font-size: 2.5rem; color: #0cc0df; margin-bottom: 1rem;">
+                <i class="fas fa-link"></i>
+            </div>
+            <h3 style="color: white;">Analyze URLs</h3>
+            <p style="color: #9ca3af;">Web pages, TOS, articles</p>
+            <a href="/wizard/step3" style="color: #0cc0df;">Analyze →</a>
+        </div>
+    </div>
+    
+    <div style="background: rgba(12, 192, 223, 0.1); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+        <h3 style="color: #0cc0df; margin-top: 0;">How It Works</h3>
+        <div style="text-align: left; color: #9ca3af;">
+            <p>1. <strong>Choose document type</strong> (legal, medical, technical, etc.)</p>
+            <p>2. <strong>Select your knowledge level</strong> (novice to professional)</p>
+            <p>3. <strong>Add your document</strong> via text, upload, or URL</p>
+            <p>4. <strong>Get plain English analysis</strong> with actionable insights</p>
+        </div>
+    </div>
+    
+    <a href="/wizard" role="button" style="padding: 1rem 3rem; font-size: 1.2rem; background: #0cc0df; border-color: #0cc0df;">
+        <i class="fas fa-magic"></i> Start Decoding Documents
+    </a>
+</div>
+{% endblock %}

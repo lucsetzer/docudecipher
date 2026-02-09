@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Prompt Alchemy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- REMOVED Pico.css dark theme - using our custom colors instead -->
+    <style>
+        :root {
+            --primary: #0cc0df;
+            --primary-dark: #0aa9c4;
+            --bg-dark: #0a0a0f;
+            --bg-card: #1f222a;
+            --text-white: #ffffff;
+            --text-light: #e2e8f0;
+            --text-gray: #9ca3af;
+            --text-muted: #6b7280;
+            --border-color: #374151;
+            --hover-bg: rgba(12, 192, 223, 0.1);
+        }
+        
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            color: var(--text-white);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Navigation */
+        nav {
+            background: #1f222a;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .card h2 {
+            color: var(--text-white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card h3 {
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 6px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: var(--hover-bg);
+        }
+        
+        /* Plan cards */
+        .plan-card {
+            background: linear-gradient(135deg, rgba(12, 192, 223, 0.1), rgba(12, 192, 223, 0.05));
+            border: 1px solid rgba(12, 192, 223, 0.3);
+        }
+        
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .plan-option {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .plan-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+        
+        .plan-option.featured {
+            border: 2px solid var(--primary);
+            background: rgba(12, 192, 223, 0.05);
+        }
+        
+        .plan-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .plan-features li {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .plan-features li i {
+            color: var(--primary);
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-gray);
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: rgba(72, 187, 120, 0.1);
+            color: #48bb78;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .plan-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li>
+                <a href="/" style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">
+                    <i class="fas fa-hat-wizard"></i> Prompt Alchemy
+                </a>
+            </li>
+        </ul>
+        <ul>
+            <li><a href="/dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="/settings" style="color: var(--primary);"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container" style="margin: 2rem auto;">
+        <h1 style="color: var(--text-white); margin-bottom: 0.5rem;">
+            <i class="fas fa-cog"></i> Account Settings
+        </h1>
+        <p style="color: var(--text-gray); margin-bottom: 2rem;">
+            Welcome, <strong>{{ user_email }}</strong>
+        </p>
+
+        <!-- Profile Settings -->
+        <div class="card">
+            <h2><i class="fas fa-user"></i> Profile Settings</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                <div>
+                    <h3>Account Information</h3>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Email:</strong> {{ user_email }}</p>
+                        <p><strong>Member since:</strong> January 2024</p>
+                        <p><strong>Account ID:</strong> {{ user_email|replace('@', '_at_')|replace('.', '_') }}</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Preferences</h3>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Default timezone:</strong> Auto-detected</p>
+                        <p><strong>Email notifications:</strong> On</p>
+                        <p><strong>Token low balance alerts:</strong> On (below 50 tokens)</p>
+                    </div>
+                    <button class="btn-outline" style="margin-top: 1rem;" onclick="alert('Edit functionality coming soon!')">
+                        <i class="fas fa-edit"></i> Edit Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Plan -->
+        <div class="card plan-card">
+            <h2><i class="fas fa-crown"></i> Your Current Plan</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                <div>
+                    <h3>{{ current_plan }}</h3>
+                    <p><i class="fas fa-coins" style="color: var(--primary);"></i> <strong>{{ tokens_per_month }} tokens/month</strong></p>
+                    <p><i class="fas fa-calendar" style="color: var(--primary);"></i> Renews: {{ renewal_date }}</p>
+                    <p><i class="fas fa-wallet" style="color: var(--primary);"></i> Token Balance: <strong style="color: var(--primary);">{{ balance }} tokens</strong></p>
+                </div>
+                <div style="text-align: right;">
+                    <button class="btn-primary" onclick="showUpgradeModal()">
+                        <i class="fas fa-arrow-up"></i> Upgrade Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Plans -->
+        <div class="card">
+            <h2><i class="fas fa-layer-group"></i> Upgrade Your Plan</h2>
+            <p style="color: var(--text-gray); margin-bottom: 1.5rem;">Choose a plan with more tokens for your AI wizardry.</p>
+            
+            <div class="plan-grid">
+                <!-- Student Plan -->
+                <div class="plan-option" id="student-card">
+                    <h3>Student <small style="color: var(--text-muted);">(.edu required)</small></h3>
+                    <div class="plan-price">$9.99<span style="font-size: 1rem; color: var(--text-muted);">/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 75 tokens/month</li>
+                        <li><i class="fas fa-check"></i> All 5 AI Wizards</li>
+                        <li><i class="fas fa-check"></i> Accessibility Checker</li>
+                        <li><i class="fas fa-check"></i> Commercial use allowed</li>
+                    </ul>
+                    <button class="btn-primary" onclick="paddleCheckout('student')" style="width: 100%; justify-content: center;">Upgrade</button>
+                </div>
+                
+                <!-- Creator Plan -->
+                <div class="plan-option featured" id="creator-card">
+                    <h3><i class="fas fa-star" style="color: var(--primary);"></i> Creator</h3>
+                    <div class="plan-price">$19.99<span style="font-size: 1rem; color: var(--text-muted);">/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 200 tokens/month</li>
+                        <li><i class="fas fa-check"></i> All 5 AI Wizards</li>
+                        <li><i class="fas fa-check"></i> Accessibility Checker</li>
+                        <li><i class="fas fa-check"></i> Commercial use allowed</li>
+                    </ul>
+                    <button class="btn-primary" onclick="paddleCheckout('creator')" style="width: 100%; justify-content: center;">Upgrade</button>
+                </div>
+                
+                <!-- Agency Plan -->
+                <div class="plan-option" id="agency-card">
+                    <h3>Agency</h3>
+                    <div class="plan-price">$49.99<span style="font-size: 1rem; color: var(--text-muted);">/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1000 tokens/month</li>
+                        <li><i class="fas fa-check"></i> All 5 AI Wizards</li>
+                        <li><i class="fas fa-check"></i> Accessibility Checker</li>
+                        <li><i class="fas fa-check"></i> Commercial use allowed</li>
+                        <li><i class="fas fa-check"></i> Best for high volume</li>
+                    </ul>
+                    <button class="btn-primary" onclick="paddleCheckout('agency')" style="width: 100%; justify-content: center;">Upgrade</button>
+                </div>
+            </div>
+            
+            <!-- Benefits -->
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--hover-bg); border-radius: 8px; border: 1px solid rgba(12, 192, 223, 0.3);">
+                <h4 style="color: var(--text-white); margin-bottom: 0.5rem;"><i class="fas fa-info-circle" style="color: var(--primary);"></i> What you get with any paid plan:</h4>
+                <p style="margin: 0.5rem 0; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary);"></i> <strong>Commercial rights</strong> - Use outputs for client work</p>
+                <p style="margin: 0.5rem 0; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary);"></i> <strong>Email support</strong> - I personally respond to every email</p>
+                <p style="margin: 0.5rem 0; color: var(--text-gray);"><i class="fas fa-check" style="color: var(--primary);"></i> <strong>Token rollover</strong> - Unused tokens carry over monthly</p>
+            </div>
+        </div>
+
+        <!-- Billing History -->
+        <div class="card">
+            <h2><i class="fas fa-receipt"></i> Billing History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024-01-15</td>
+                        <td>Free Tier Activation</td>
+                        <td>$0.00</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                    </tr>
+                    <!-- Add more rows as needed -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+    function paddleCheckout(plan) {
+        alert(`Redirecting to ${plan} plan checkout...`);
+        // Paddle.Checkout.open({ product: plan_id });
+    }
+    
+    function showUpgradeModal() {
+        document.querySelector('html').scrollTop = 0;
+    }
+    
+    // Hide current plan card
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPlan = "{{ current_plan }}";
+        const hideIds = {
+            "Student": "student-card",
+            "Creator": "creator-card", 
+            "Agency": "agency-card"
+        };
+        
+        if (hideIds[currentPlan]) {
+            document.getElementById(hideIds[currentPlan]).style.display = 'none';
+        }
+        
+        if (currentPlan === "Agency") {
+            const container = document.querySelector('.card');
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--hover-bg); border-radius: 8px; text-align: center;">
+                    <h4 style="color: var(--text-white);"><i class="fas fa-trophy" style="color: var(--primary);"></i> You're on our highest plan!</h4>
+                    <p style="color: var(--text-gray);">Thank you for being an awesome customer. You have full access to everything.</p>
+                </div>
+            `;
+            container.insertBefore(message, container.querySelector('div:last-child'));
+        }
+    });
+    </script>
+</body>
+</html>

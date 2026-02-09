@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prompts Alchemy - Professional AI Tools</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset for full width */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .main-nav {
+            background: #1a1a2e;
+            color: white;
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .nav-links {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem !important;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #999;
+        }
+        
+        .nav-links a:hover {
+            color: #0cc0df;
+        }
+
+        @media (max-width: 768px) {
+        .nav-container {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem !important;
+        }
+            
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: #0cc0df;
+            color: white;
+        }
+        
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .hero a:first-child:hover {
+        background: #2d2d4d !important;
+        border-color: #2d2d4d !important;
+    }
+    
+    .hero a:last-child:hover {
+        background: rgba(255,255,255,0.1) !important;
+    }
+    
+    /* Mobile responsive for hero */
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 2.5rem !important;
+        }
+        
+        .hero p {
+            font-size: 1.2rem !important;
+        }
+        
+        .hero div {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hero a {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+        }
+        
+        .section-light {
+            background: #f8fafc;
+        }
+        
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Pricing card hover effects */
+        .pricing-grid .card:hover,
+        .token-grid .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Button hover effects */
+        .pricing-grid button:hover,
+        .pricing-grid a:hover {
+            background: #0a8ea8 !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive grid */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .token-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            /* Center the highlighted card on tablet */
+            .pricing-grid .card:nth-child(2) {
+                grid-column: span 2;
+                transform: scale(1.02) !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .pricing-grid,
+            .token-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .pricing-grid .card:nth-child(2) {
+                grid-column: span 1;
+                transform: scale(1) !important;
+            }
+        }
+        
+        /* Grids */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-container {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 2rem !important;
+        }
+        
+        /* Card hover effects */
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Card button hover */
+        .card button:not(:disabled):hover {
+            background: #0a8ea8 !important;
+            transform: translateY(-2px) !important;
+        }
+        
+        /* Make the active card stand out */
+        .card:first-child {
+            border: 2px solid #0cc0df !important;
+        }
+        
+        /* Responsive grid */
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .grid-container {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 4rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="main-nav">
+    <div class="nav-container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;">
+        <!-- Logo on left -->
+        <div>
+            <a href="/" style="color: #0cc0df; text-decoration: none; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fa-solid fa-hat-wizard"></i> 
+                <strong style="color: #0cc0df;">Prompts Alchemy</strong>
+            </a>
+        </div>
+        
+        <!-- Links on right -->
+        <ul class="nav-links" style="display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; align-items: center;">
+            <li><a href="/dashboard" style="color: white; text-decoration: none;"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#tools" style="color: white; text-decoration: none;">Tools</a></li>
+            <li><a href="#pricing" style="color: white; text-decoration: none;">Pricing</a></li>
+            <li><a href="#about" style="color: white; text-decoration: none;">About</a></li>
+            <li><a href="/login" style="background: #0cc0df; color: #1a1a2e; padding: 0.5rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: 600;">Login</a></li>
+        </ul>
+    </div>
+</nav>
+
+    <!-- HERO -->
+    <section class="hero" style="background: linear-gradient(135deg, #0cc0df 0%, #0a8ea8 100%); color: white; padding: 6rem 2rem; text-align: center; margin-top: 0 !important;">
+    <div class="hero-container" style="max-width: 1200px; margin: 0 auto;">
+        <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem; font-weight: 700; color: white;">Professional AI Tools</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto; color: white;">
+            Transform ideas into scripts, hooks, prompts & analyze documents and thumbnail images
+        </p>
+        
+        <!-- Button container - FIXED -->
+        <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+            <!-- Primary Button -->
+            <a href="/signup" 
+               style="background: #1a1a2e; color: white; font-size: 1.2rem; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; border: 2px solid #1a1a2e; min-width: 200px;">
+                <i class="fas fa-rocket"></i> Try Prompts Wizard Free
+            </a>
+            
+            <!-- Secondary Button -->
+            <a href="#tools" 
+               style="background: transparent; border: 2px solid white; color: white; font-size: 1.2rem; padding: 1rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; min-width: 200px;">
+                <i class="fas fa-tools"></i> See All 6 Tools
+            </a>
+        </div>
+        
+        <!-- Optional: Small text below buttons -->
+        <p style="margin-top: 1.5rem; color: rgba(255,255,255,0.9); font-size: 0.9rem;">
+            No credit card required • Designed for clarity, built for everyone
+        </p>
+    </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section class="section section-light">
+        <div class="section-container">
+            <h2 style="text-align: center; margin-bottom: 3rem; color: w#0cc0df; font-size: 2.5rem;">Why Prompts Alchemy?</h2>
+            <div class="grid grid-3">
+                <!-- Card 1 -->
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #0cc0df; margin-bottom: 1.5rem;">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </div>
+                    <h3 style="color: #999; font-size: 1.5rem; margin-bottom: 1rem;">Click-Based Interface</h3>
+                    <p style="color: #999;">No prompt engineering experience needed. Just choose and click.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #0cc0df; margin-bottom: 1.5rem;">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 style="color: #999; font-size: 1.5rem; margin-bottom: 1rem;">60-Second Results</h3>
+                    <p style="color: #999;">Professional-grade outputs in under a minute. No waiting.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; color: #0cc0df; margin-bottom: 1.5rem;">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 style="color: #999; font-size: 1.5rem; margin-bottom: 1rem;">6 Specialized Tools</h3>
+                    <p style="color: #999;">From prompts to scripts to accessibility audits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WIZARDS GRID -->
+    <section class="section" style="padding: 4rem 2rem; background: #f9fafb;">
+    <div class="section-container" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: #333; font-size: 2.5rem;">AI Wizard Suite</h2>
+        
+        <!-- Grid container - FIXED -->
+        <div class="grid-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            
+            <!-- Document Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #0cc0df; margin-bottom: 1rem;">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">Document Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">Analyze legal/medical docs with plain English summaries</p>
+                <button onclick="showSignupModal()" style="width: 100%; padding: 0.75rem; background: #0cc0df; color: white; border: none; border-radius: 6px;">
+                    <i class="fas fa-bolt"></i> 4 credits • Try Now
+                </button>
+            </div>
+            
+            <!-- Prompt Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #0cc0df; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">Prompt Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">AI-lite interface for optimized prompt creation</p>
+                <button onclick="showSignupModal()" style="width: 100%; padding: 0.75rem; background: #0cc0df; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.3s;">
+                    <i class="fas fa-bolt"></i> 3 credits • Try Now
+                </button>
+            </div>
+
+            <!-- Hook Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">Hook Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">Generate 3 engaging hooks for social media</p>
+                <button disabled style="width: 100%; padding: 0.75rem; background: #e5e7eb; color: #6b7280; border: none; border-radius: 6px;">
+                    2 credits • Coming Soon
+                </button>
+            </div>
+
+            <!-- Thumbnail Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;">
+                    <i class="fas fa-image"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">Thumbnail Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">Score + improve thumbnails for YouTube/Instagram</p>
+                <button disabled style="width: 100%; padding: 0.75rem; background: #e5e7eb; color: #6b7280; border: none; border-radius: 6px;">
+                    4 credits • Coming Soon
+                </button>
+            </div>
+
+            <!-- Script Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">Script Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">Create video/presentation scripts with AI assistance</p>
+                <button disabled style="width: 100%; padding: 0.75rem; background: #e5e7eb; color: #6b7280; border: none; border-radius: 6px;">
+                    2 credits • Coming Soon
+                </button>
+            </div>
+
+            <!-- Accessibility Card -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center;">
+                <div style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;">
+                    <i class="fas fa-universal-access"></i>
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 0.5rem;">A11y Wizard</h3>
+                <p style="color: #555; margin-bottom: 1.5rem;">Audit + fix accessibility issues (No AI)</p>
+                <button disabled style="width: 100%; padding: 0.75rem; background: #e5e7eb; color: #6b7280; border: none; border-radius: 6px;">
+                    0 credits • Coming Soon
+                </button>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Credit Examples Section -->
+<div class="container" style="margin: 3rem auto;">
+    <h2 style="text-align: center; color: #0cc0df; margin-bottom: 1rem;">
+        Simple, Unified Credits
+    </h2>
+    <p style="text-align: center; color: #9ca3af; max-width: 600px; margin: 0 auto 2rem;">
+        One credit system powers all four tools. Here's what each plan gives you:
+    </p>
+    
+    <div style="background: rgba(255,255,255,0.05); border-radius: 12px; padding: 2rem; margin: 2rem 0;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+            <!-- Free Plan -->
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 8px; border: 1px solid #374151;">
+                <div style="color: #0cc0df; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem;">
+                    <i class="fas fa-gift"></i> FREE TIER
+                </div>
+                <h3 style="color: white; margin-top: 0;">15 Credits</h3>
+                <div style="color: #9ca3af; font-size: 0.9rem;">
+                    <div style="margin-bottom: 0.5rem;">✅ <strong>Example uses:</strong></div>
+                    <div>• 3 document analyses</div>
+                    <div>• 5 thumbnail reviews</div>
+                    <div>• 7 prompt generations</div>
+                    <div>• 3 video scripts</div>
+                    <div style="margin-top: 0.5rem;">• Or any combination</div>
+                </div>
+            </div>
+            
+            <!-- Student Plan -->
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 8px; border: 1px solid #0cc0df;">
+                <div style="color: #0cc0df; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem;">
+                    <i class="fas fa-user-graduate"></i> MOST POPULAR
+                </div>
+                <h3 style="color: white; margin-top: 0;">75 Credits • $9.99</h3>
+                <div style="color: #9ca3af; font-size: 0.9rem;">
+                    <div style="margin-bottom: 0.5rem;">✅ <strong>Example monthly use:</strong></div>
+                    <div>• 18 document analyses</div>
+                    <div>• 25 thumbnail reviews</div>
+                    <div>• 37 prompt generations</div>
+                    <div>• 15 video scripts</div>
+                    <div style="margin-top: 0.5rem;">• Perfect for regular creators</div>
+                </div>
+            </div>
+            
+            <!-- Creator Plan -->
+            <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 8px; border: 1px solid #374151;">
+                <div style="color: #0cc0df; font-size: 0.9rem; font-weight: bold; margin-bottom: 0.5rem;">
+                    <i class="fas fa-crown"></i> POWER USER
+                </div>
+                <h3 style="color: white; margin-top: 0;">200 Credits • $19.99</h3>
+                <div style="color: #9ca3af; font-size: 0.9rem;">
+                    <div style="margin-bottom: 0.5rem;">✅ <strong>For serious creators:</strong></div>
+                    <div>• 50 document analyses</div>
+                    <div>• 66 thumbnail reviews</div>
+                    <div>• 100 prompt generations</div>
+                    <div>• 40 video scripts</div>
+                    <div style="margin-top: 0.5rem;">• Unlimited mixing & matching</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; color: #9ca3af; font-size: 0.9rem;">
+            <i class="fas fa-info-circle"></i> All plans renew monthly. Need more? 
+            <a href="#packs" style="color: #0cc0df;">Purchase additional credit packs</a>.
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="#pricing" role="button" style="background: #0cc0df; border-color: #0cc0df;">
+            <i class="fas fa-table"></i> See Full Pricing Details
+        </a>
+    </div>
+</div>
+    
+    <!-- PRICING -->
+    <section id="pricing" class="section" style="padding: 4rem 2rem; background: #f9fafb;">
+    <div class="section-container" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; margin-bottom: 3rem; color: #333; font-size: 2.5rem;">Simple, Transparent Pricing</h2>
+        
+        <!-- Free Callout -->
+        <div class="card" style="background: white; border-radius: 12px; padding: 3rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; margin-bottom: 3rem;">
+            <h3 style="color: #333; font-size: 2rem; margin-bottom: 1rem;">Get Started Free</h3>
+            <p style="color: #555; font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Try Prompts Wizard with <strong style="color: #0cc0df;">15 free credits</strong>. No credit card required.
+            </p>
+            <a href="/app/dashboard" style="background: #0cc0df; color: white; font-size: 1.2rem; padding: 1rem 2.5rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.3s;">
+                <i class="fas fa-gift"></i> Get 15 Free Credits
+            </a>
+        </div>
+        
+        <!-- Monthly Plans Grid - FIXED -->
+        <div class="pricing-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 4rem;">
+            <!-- Student Plan -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2.5rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 1rem;">Student</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #333;">
+                    $9.99<span style="font-size: 1rem; color: #6b7280;">/month</span>
+                </div>
+                <ul style="margin: 1.5rem 0; color: #555; list-style: none; padding: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ 75 credits monthly</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ Student ID required</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ Email support</li>
+                </ul>
+                <button onclick="showSignupModal()" style="width: 100%; padding: 0.9rem; background: #0cc0df; color: white; border: none; border-radius: 8px; font-weight: 600; margin-top: 0.5rem; cursor: pointer; transition: all 0.3s;">
+                    Choose Student
+                </button>
+            </div>
+
+            <!-- Creator Plan (Highlighted) -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2.5rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s; border: 2px solid #0cc0df; transform: scale(1.05);">
+                <div style="background: #0cc0df; color: white; padding: 0.5rem; border-radius: 4px; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; display: inline-block;">
+                    Most Popular
+                </div>
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 1rem;">Creator</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #333;">
+                    $19.99<span style="font-size: 1rem; color: #6b7280;">/month</span>
+                </div>
+                <ul style="margin: 1.5rem 0; color: #555; list-style: none; padding: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ 200 credits monthly</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ All tools</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ Email support</li>
+                </ul>
+                <a href="/app/dashboard" style="width: 100%; padding: 0.9rem; background: #0cc0df; color: white; border: none; border-radius: 8px; font-weight: 600; margin-top: 0.5rem; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; transition: all 0.3s;">
+                    Choose Creator
+                </a>
+            </div>
+
+            <!-- Agency Plan -->
+            <div class="card" style="background: white; border-radius: 12px; padding: 2.5rem 2rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                <h3 style="color: #333; font-size: 1.5rem; margin-bottom: 1rem;">Agency</h3>
+                <div style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #333;">
+                    $49.99<span style="font-size: 1rem; color: #6b7280;">/month</span>
+                </div>
+                <ul style="margin: 1.5rem 0; color: #555; list-style: none; padding: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ 1000 shared credits</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ All tools</li>
+                    <li style="margin-bottom: 0.75rem; padding: 0 0.5rem;">✓ Email support</li>
+                </ul>
+                <a href="/app/dashboard" style="width: 100%; padding: 0.9rem; background: #0cc0df; color: white; border: none; border-radius: 8px; font-weight: 600; margin-top: 0.5rem; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; transition: all 0.3s;">
+                    Choose Agency
+                </a>
+            </div>
+        </div>
+
+        <!-- Credit Packs - FIXED -->
+        <div style="margin-top: 4rem; text-align: center;">
+            <h3 style="margin-bottom: 2rem; color: #444; font-size: 1.75rem;">Need More Credits? Buy Credit Packs</h3>
+            <div class="token-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div class="card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #333; font-size: 1.1rem;">Mini Boost</h4>
+                    <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0; color: #333;">$4.99</div>
+                    <div style="color: #0cc0df; font-weight: bold; font-size: 1.1rem;">25 credits</div>
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: #6b7280;">$0.20 per credit</div>
+                </div>
+                <div class="card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #333; font-size: 1.1rem;">Creator Boost</h4>
+                    <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0; color: #333;">$14.99</div>
+                    <div style="color: #0cc0df; font-weight: bold; font-size: 1.1rem;">100 credits</div>
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: #6b7280;">$0.15 per credit</div>
+                </div>
+                <div class="card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #333; font-size: 1.1rem;">Agency Boost</h4>
+                    <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0; color: #333;">$39.99</div>
+                    <div style="color: #0cc0df; font-weight: bold; font-size: 1.1rem;">300 credits</div>
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: #6b7280;">$0.13 per credit</div>
+                </div>
+                <div class="card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 8px rgba(0,0,0,0.05); text-align: center; transition: all 0.3s;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #333; font-size: 1.1rem;">Mega Boost</h4>
+                    <div style="font-size: 1.5rem; font-weight: bold; margin: 0.5rem 0; color: #333;">$99.99</div>
+                    <div style="color: #0cc0df; font-weight: bold; font-size: 1.1rem;">2500 credits</div>
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: #6b7280;">$0.04 per credit</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>    
+
+    <!-- Add waiting list form ABOVE footer -->
+    <div style="text-align: center; padding: 4rem 0; background: #0cc0df; margin-top: 4rem;">
+    <h2 style="color: white; margin-bottom: 1rem;">
+        Join the Waitlist for Early Access
+    </h2>
+    <p style="color: #6b7280; max-width: 600px; margin: 0 auto 2rem;">
+        Get notified when new tools launch and receive exclusive early-bird pricing.
+    </p>
+    
+    <form action="/join-waitlist" method="POST" style="max-width: 400px; margin: 0 auto;">
+        <div style="display: flex; gap: 0.5rem;">
+            <input type="email" name="email" placeholder="Your email address" required
+                   style="flex-grow: 1; padding: 0.75rem; border-radius: 6px; border: 1px solid #374151; background: rgba(255,255,255,0.1); color: white;">
+            <button type="submit" style="padding: 0.75rem 1.5rem; background: #white; color: #0cc0df; border: none; border-radius: 6px; cursor: pointer;">
+                Join
+            </button>
+        </div>
+        <p style="color: #6b7280; font-size: 0.9rem; margin-top: 0.5rem;">
+            No spam. Unsubscribe anytime.
+        </p>
+    </form>
+</div>
+    
+    <!-- FOOTER -->
+    <footer class="footer" style="background: #1a1a2e; color: white; padding: 3rem 2rem; text-align: center;">
+    <div class="footer-container" style="max-width: 800px; margin: 0 auto;">
+        
+        <!-- Brand & Tagline -->
+        <div style="margin-bottom: 2rem;">
+            <a href="/" style="color: #0cc0df; text-decoration: none; font-size: 1.5rem; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                <i class="fas fa-hat-wizard"></i> 
+                Prompts Alchemy
+            </a>
+            <p style="color: #9ca3af; margin-bottom: 1.5rem;">
+                AI tools for clarity and creativity
+            </p>
+        </div>
+
+        <div style="margin-top: 2rem; font-size: 0.9rem; color: #9ca3af;">
+            <a href="/privacy">Privacy</a> • 
+            <a href="/terms">Terms</a> • 
+            <a href="/refund">Refund Policy</a> • 
+            <a href="/accessibility">♿ Accessibility</a>
+        </div>
+        
+        <!-- Social Links -->
+        <div style="display: flex; justify-content: center; gap: 1.5rem; font-size: 1.5rem; margin-bottom: 2rem;">
+            <a href="https://reddit.com/r/PromptsAlchemy" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s;" onmouseover="this.style.color='#ff5700'" onmouseout="this.style.color='#9ca3af'">
+                <i class="fab fa-reddit" title="Reddit"></i>
+            </a>
+            <a href="https://youtube.com/@PromptsAlchemy" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s;" onmouseover="this.style.color='#ff0000'" onmouseout="this.style.color='#9ca3af'">
+                <i class="fab fa-youtube" title="YouTube"></i>
+            </a>
+            <a href="https://linkedin.com/company/prompts-alchemy" target="_blank" rel="noopener noreferrer" style="color: #9ca3af; transition: color 0.3s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='#9ca3af'">
+                <i class="fab fa-linkedin" title="LinkedIn"></i>
+            </a>
+        </div>
+        
+        <!-- Essential Links -->
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; font-size: 0.95rem;">
+            <a href="#tools" style="color: #d1d5db; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#0cc0df'" onmouseout="this.style.color='#d1d5db'">
+                Tools
+            </a>
+            <a href="#pricing" style="color: #d1d5db; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='#0cc0df'" onmouseout="this.style.color='#d1d5db'">
+                Pricing
+            </a>
+            <a href="/login" style="color: #0cc0df; text-decoration: none; font-weight: 600;">
+                Get Started
+            </a>
+            <a href="/privacy" style="color: #9ca3af; text-decoration: none;">
+                Privacy
+            </a>
+            <a href="/terms" style="color: #9ca3af; text-decoration: none;">
+                Terms
+            </a>
+        </div>
+        
+        <!-- Copyright & Accessibility -->
+        <div style="color: #6b7280; font-size: 0.85rem; padding-top: 1.5rem; border-top: 1px solid #2d2d4d;">
+            <p>© 2025 Prompts Alchemy.</p>
+        </div>
+    </div>
+</footer>
+
+    
+</body>
+</html>
+</html>

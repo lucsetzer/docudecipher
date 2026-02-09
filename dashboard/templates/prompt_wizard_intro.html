@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+
+{% block title %}Prompt Wizard - AI Assistant Configuration{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ENSURE DARK BACKGROUND */
+    body, html, main, .container {
+        background: #0a0a0f !important;
+    }
+    
+    /* Override any white backgrounds from base.html */
+    body {
+        background: #0a0a0f !important;
+        color: white !important;
+    }
+    
+    /* Hero section - Match Document Wizard style */
+    .hero {
+        text-align: center;
+        padding: 3rem 1rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .hero-icon {
+        font-size: 4rem;
+        color: #0cc0df;
+        margin-bottom: 1rem;
+    }
+    
+    .hero h1 {
+        color: #0cc0df;
+        margin-bottom: 1rem;
+    }
+    
+    .hero p {
+        color: #9ca3af;
+        font-size: 1.25rem;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto 2rem;
+    }
+    
+    /* Steps - Match Document Wizard card style */
+    .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin: 3rem 0;
+    }
+    
+    .step-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    
+    .step-card:hover {
+        border-color: #0cc0df;
+        transform: translateY(-4px);
+    }
+    
+    .step-icon {
+        font-size: 2.5rem;
+        color: #0cc0df;
+        margin-bottom: 1rem;
+    }
+    
+    .step-card h3 {
+        color: white;
+        margin-bottom: 0.5rem;
+    }
+    
+    .step-card p {
+        color: #9ca3af;
+        margin: 0;
+        line-height: 1.5;
+    }
+    
+    /* Features - Match Document Wizard info box */
+    .features-box {
+        background: #16161b;
+        border-radius: 12px;
+        padding: 2rem;
+        margin: 2rem 0;
+    }
+    
+    .features-box h3 {
+        color: #0cc0df;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .feature-icon {
+        color: #0cc0df;
+        font-size: 1.2rem;
+        margin-top: 0.25rem;
+        flex-shrink: 0;
+    }
+    
+    .feature-content h4 {
+        color: white;
+        margin: 0 0 0.25rem;
+    }
+    
+    .feature-content p {
+        color: #9ca3af;
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+    
+    /* CTA Button - Match Document Wizard */
+    .cta-button {
+        background: #0cc0df;
+        color: white;
+        padding: 1rem 3rem;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    
+    .cta-button:hover {
+        background: #0aa9c4;
+        color: white;
+        text-decoration: none;
+    }
+    
+    .user-info {
+        color: #9ca3af;
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+    
+    .user-info i {
+        color: #0cc0df;
+        margin-right: 0.5rem;
+    }
+    
+    /* Stats */
+    .stats-container {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #374151;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-number {
+        color: #0cc0df;
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+    }
+    
+    .stat-label {
+        color: #9ca3af;
+        font-size: 0.9rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .steps-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-container {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; text-align: center;">
+    <!-- Hero Section - Match Document Wizard -->
+    <div class="hero">
+        <div class="hero-icon">
+            <i class="fas fa-wand-magic-sparkles"></i>
+        </div>
+        
+        <h1>Prompt Wizard</h1>
+        <p>Configure your AI assistant for perfect responses every time. No prompt engineering required—just answer simple questions and get tailored AI responses.</p>
+    </div>
+    
+    <!-- How it Works - 3 Cards like Document Wizard -->
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <h3>Configure</h3>
+            <p>Choose goal, audience, depth, style, and tone in 5 simple steps. Visual cards make selection intuitive.</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-icon">
+                <i class="fas fa-question-circle"></i>
+            </div>
+            <h3>Ask</h3>
+            <p>Enter your question or task in your own words. No need to craft the "perfect prompt"—we handle that.</p>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-icon">
+                <i class="fas fa-comment-alt"></i>
+            </div>
+            <h3>Receive</h3>
+            <p>Get a tailored AI response based on your configuration. Perfectly tuned for your specific needs.</p>
+        </div>
+    </div>
+    
+    <!-- Features Box - Match Document Wizard "How It Works" style -->
+    <div class="features-box">
+        <h3>Why Use Prompt Wizard?</h3>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Precision Targeting</h4>
+                    <p>Tailor responses for specific audiences and goals</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>Fine Control</h4>
+                    <p>Adjust depth, style, and tone to match your needs</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>AI-Lite Approach</h4>
+                    <p>Configure once, get perfectly tuned responses</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="feature-content">
+                    <h4>No Prompt Engineering</h4>
+                    <p>Just answer simple questions, we handle complexity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Button - Match Document Wizard -->
+    <div style="margin: 3rem 0;">
+        <a href="/prompt-wizard/step/1" class="cta-button">
+            <i class="fas fa-play"></i>
+            Start Prompt Wizard
+        </a>
+        
+        <div class="user-info">
+            <i class="fas fa-user-circle"></i> 
+            Logged in as {{ user_email.split('@')[0] }}
+        </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats-container">
+        <div class="stat-item">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Steps</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">30+</div>
+            <div class="stat-label">Configurations</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">AI</div>
+            <div class="stat-label">Powered</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
