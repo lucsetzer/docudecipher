@@ -9,7 +9,7 @@ load_dotenv()
 is_render = os.getenv("RENDER") is not None
 
 if is_render:
-    public_url = os.getenv("PUBLIC_URL", "https://promptsalchemy.com")
+    public_url = os.getenv("PUBLIC_URL", "https://docudecipher.com")
     print(f"🔐 PRODUCTION: Using {public_url}")
 else:
     public_url = "http://localhost:10000"
