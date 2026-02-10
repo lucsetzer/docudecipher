@@ -30,7 +30,7 @@ def send_magic_link_email(email: str):
         print(f"📨 [email_service] Token created: {token[:30]}...")
         
         # Get your Render URL for the magic link
-        public_url = os.getenv("PUBLIC_URL", "https://promptsalchemy.com")
+        public_url = os.getenv("PUBLIC_URL", "https://docudecipher.com")
         magic_link = f"{public_url}/auth?token={token}"
         print(f"📨 [email_service] Magic link: {magic_link}")
         
